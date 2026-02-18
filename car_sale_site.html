@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Продажа авто</title>
+<style>
+body{font-family:Arial;margin:0;background:#f2f2f2}
+header{background:#111;color:#fff;padding:15px;text-align:center}
+.container{max-width:1000px;margin:20px auto;padding:10px}
+.card{background:#fff;padding:15px;margin-bottom:15px;border-radius:12px;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+input,button{padding:10px;margin:5px 0;width:100%;border-radius:8px;border:1px solid #ccc}
+button{background:#111;color:white;cursor:pointer}
+button:hover{background:#333}
+.price{color:green;font-weight:bold}
+</style>
+</head>
+<body>
+<header>
+<h1>Продажа автомобилей</h1>
+<p>Добавь своё авто и продавай</p>
+</header>
+<div class="container">
+<div class="card">
+<h2>Добавить объявление</h2>
+<input id="brand" placeholder="Марка (BMW, Audi...)" />
+<input id="model" placeholder="Модель" />
+<input id="year" placeholder="Год" />
+<input id="price" placeholder="Цена $" />
+<input id="phone" placeholder="Телефон" />
+<button onclick="addCar()">Добавить</button>
+</div>
+<div id="cars"></div>
+</div>
+<script>
+let cars = JSON.parse(localStorage.getItem('cars')||'[]');
+function save(){localStorage.setItem('cars',JSON.stringify(cars));render();}
+function addCar(){
+let car={
+brand:brand.value,
+model:model.value,
+year:year.value,
+price:price.value,
+phone:phone.value
+};
+if(!car.brand||!car.model||!car.price)return alert('Заполни основные поля');
+cars.push(car);
+save();
+document.querySelectorAll('input').forEach(i=>i.value='');
+}
+function removeCar(i){cars.splice(i,1);save();}
+function render(){
+carsDiv=document.getElementById('cars');
+carsDiv.innerHTML='';
+cars.forEach((c,i)=>{
+carsDiv.innerHTML+=`<div class='card'>
+<h3>${c.brand} ${c.model} (${c.year||'—'})</h3>
+<p class='price'>${c.price}$</p>
+<p>Телефон: ${c.phone||'не указан'}</p>
+<button onclick='removeCar(${i})'>Удалить</button>
+</div>`
+});
+}
+render();
+</script>
+</body>
+</html>
